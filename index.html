@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICM vs BiRAGAS — Comparative Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0a0e27;color:#fff;overflow:hidden;height:100vh;width:100vw}
+.slide{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+opacity:0;transform:scale(0.95);transition:all 0.8s cubic-bezier(0.4,0,0.2,1);pointer-events:none;z-index:0}
+.slide.active{opacity:1;transform:scale(1);pointer-events:auto;z-index:1}
+.slide.prev{opacity:0;transform:scale(1.05);pointer-events:none}
+.sc{max-width:1100px;width:90%;padding:20px}
+h1.mt{font-size:2.4em;font-weight:700;margin-bottom:8px;background:linear-gradient(135deg,#64b5f6,#ce93d8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:1.1em;color:rgba(255,255,255,0.6);margin-bottom:30px}
+h3{color:#64b5f6;margin-bottom:8px;font-size:0.95em}
+p,li{color:rgba(255,255,255,0.85);font-size:0.88em;line-height:1.6}
+ul,ol{padding-left:18px;margin-bottom:8px}
+li{margin-bottom:4px}
+.c{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:18px;
+backdrop-filter:blur(10px);margin-bottom:12px}
+.bb{border-color:rgba(100,181,246,0.3)} .bp{border-color:rgba(206,147,216,0.3);text-align:center}
+.bg{border-color:rgba(129,199,132,0.3);text-align:center} .cr{border-color:rgba(239,83,80,0.2)}
+.cg{border-color:rgba(102,187,106,0.3)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px}
+.num{font-size:2.8em;font-weight:700;color:#64b5f6;line-height:1}
+.nl{font-size:0.85em;color:rgba(255,255,255,0.6);margin-top:4px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.slide.active .a1{animation:fadeUp 0.6s ease forwards} .slide.active .a2{animation:fadeUp 0.6s 0.2s ease both}
+.slide.active .a3{animation:fadeUp 0.6s 0.4s ease both}
+#logo{position:fixed;top:20px;left:24px;font-weight:700;font-size:0.85em;color:rgba(255,255,255,0.4);z-index:99}
+#sn{position:fixed;top:20px;right:24px;font-size:0.8em;color:rgba(255,255,255,0.4);z-index:99}
+#audioBtn{position:fixed;bottom:24px;right:24px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,0.2);
+background:rgba(255,255,255,0.05);color:#fff;font-size:1.2em;cursor:pointer;z-index:99;display:flex;align-items:center;justify-content:center}
+#audioBtn:hover{background:rgba(100,181,246,0.2)}
+.nav-btn{position:fixed;top:50%;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,0.15);
+background:rgba(255,255,255,0.05);color:#fff;font-size:1.1em;cursor:pointer;z-index:99;display:flex;align-items:center;justify-content:center;transform:translateY(-50%)}
+.nav-btn:hover{background:rgba(100,181,246,0.2)}
+#prev{left:16px} #next{right:16px}
+#dots{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:99}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.2);cursor:pointer;transition:all 0.3s}
+.dot.active{background:#64b5f6;transform:scale(1.3)}
+@media(max-width:768px){.g2,.g3,.g4{grid-template-columns:1fr} h1.mt{font-size:1.6em} .num{font-size:2em}}
+</style></head>
+<body>
+<div id="logo">AYASS BIOSCIENCE | BiRAGAS</div>
+<div id="sn"><span id="cn">1</span> / 25</div>
+<button class="nav-btn" id="prev">&#9664;</button>
+<button class="nav-btn" id="next">&#9654;</button>
+<button id="audioBtn" title="Toggle Audio">&#128266;</button>
+<div id="dots"></div>
+
+<div class="slide active" id="s0">
+<div class="sc">
+<h1 class="mt a1">Illumina ICM vs BiRAGAS</h1>
+<p class="sub a1">Comprehensive Comparative Analysis</p>
+<div class="c bb a2">Ayass Bioscience LLC | April 2026 | CONFIDENTIAL</div>
+<div class="g3 a3">
+<div class="c"><div class="num">48</div><div class="nl">Capabilities<br>Compared</div></div>
+<div class="c"><div class="num">22</div><div class="nl">Competitive<br>Domains</div></div>
+<div class="c"><div class="num">15</div><div class="nl">BiRAGAS<br>Wins</div></div>
+</div>
+</div>
+</div>
+<div class="slide" id="s1">
+<div class="sc">
+<h1 class="mt a1">What is Illumina ICM?</h1>
+<p class="sub a1">Illumina's First Integrated Multiomics Platform</p>
+<div class="g2 a2">
+<div class="c"><h3>Overview</h3><p>Cloud-based tertiary analysis platform launched January 2026. Runs on AWS across 7 global regions. Designed for biologists and bioinformaticians.</p></div>
+<div class="c"><h3>Architecture</h3><p>Sequencer → BCL Convert → DRAGEN (secondary) → ICM (tertiary). Complements BaseSpace and Connected Analytics.</p></div>
+</div>
+<div class="g4 a3">
+<div class="c bp"><div class="nl">Single Cell</div></div>
+<div class="c bp"><div class="nl">miRNA</div></div>
+<div class="c bp"><div class="nl">Exome</div></div>
+<div class="c bp"><div class="nl">5-Base Methylation</div></div>
+</div>
+</div>
+</div>
+<div class="slide" id="s2">
+<div class="sc">
+<h1 class="mt a1">What is BiRAGAS?</h1>
+<p class="sub a1">Autonomous Causal Inference Platform for Drug Discovery</p>
+<div class="g2 a2">
+<div class="c"><h3>Overview</h3><p>23-module, 7-phase causal inference pipeline. 88.9 billion CRISPR combinations. 57-step fully autonomous pipeline. $23M self-funded R&D.</p></div>
+<div class="c"><h3>Architecture</h3><p>4-Layer Causal DAG: SNP → Gene → Pathway → Disease. Pearl's do-calculus counterfactual simulation. 8.6M biological vectors for hallucination grounding.</p></div>
+</div>
+<div class="g4 a3">
+<div class="c bg"><div class="nl">Causal Inference</div></div>
+<div class="c bg"><div class="nl">CRISPR Engine</div></div>
+<div class="c bg"><div class="nl">Drug Discovery</div></div>
+<div class="c bg"><div class="nl">FDA Alignment</div></div>
+</div>
+</div>
+</div>
+<div class="slide" id="s3">
+<div class="sc">
+<h1 class="mt a1">The Fundamental Difference</h1>
+<p class="sub a1">Correlation vs Causation</p>
+<div class="g2 a2">
+<div class="c cr" style="border-left:4px solid #ef5350">
+<h3 style="color:#ef5350">ICM: WHAT Changed?</h3>
+<p>Identifies differentially expressed genes, clusters cells, annotates variants, detects methylation changes. <strong>Correlational analysis only.</strong></p>
+</div>
+<div class="c cg" style="border-left:4px solid #66bb6a">
+<h3 style="color:#66bb6a">BiRAGAS: WHY Did It Change?</h3>
+<p>Identifies CAUSAL molecular drivers, predicts drug targets, simulates knockouts, validates with CRISPR. <strong>Formal causal inference.</strong></p>
+</div>
+</div>
+<div class="c bb a3" style="text-align:center;font-size:1.1em"><strong>ICM tells you WHAT changed. BiRAGAS tells you WHY and WHAT TO DO about it.</strong></div>
+</div>
+</div>
+<div class="slide" id="s4">
+<div class="sc">
+<h1 class="mt a1">Head-to-Head Scorecard</h1>
+<p class="sub a1">22 Domains Compared (0-10 Scale)</p>
+<div class="g2 a2">
+<div class="c cg" style="text-align:center"><div class="num">15</div><div class="nl">BiRAGAS Wins</div></div>
+<div class="c cr" style="text-align:center"><div class="num">4</div><div class="nl">ICM Wins</div></div>
+</div>
+<div class="g3 a3">
+<div class="c" style="text-align:center"><div class="num" style="color:#f39c12">3</div><div class="nl">Comparable</div></div>
+<div class="c" style="text-align:center"><div class="num" style="color:#64b5f6">7.5</div><div class="nl">BiRAGAS Avg</div></div>
+<div class="c" style="text-align:center"><div class="num" style="color:#ef5350">4.0</div><div class="nl">ICM Avg</div></div>
+</div>
+</div>
+</div>
+<div class="slide" id="s5">
+<div class="sc">
+<h1 class="mt a1">Single Cell RNA-seq</h1>
+<p class="sub a1">ICM Score: 9/10 | BiRAGAS Score: 7/10</p>
+<div class="g2 a2">
+<div class="c cr"><h3>ICM Strengths</h3><ul>
+<li>Full pipeline: QC, CPM+Log2, PCA, Louvain</li>
+<li>ScType automated cell-type annotation</li>
+<li>Interactive UMAP 2D/3D, tSNE</li>
+<li>DE: ANOVA, Hurdle, Wilcoxon</li>
+<li>Supports PIPseq, 10X, Parse</li>
+</ul></div>
+<div class="c cg"><h3>BiRAGAS Strengths</h3><ul>
+<li>3 annotation methods: CellTypist, CellO, scANVI</li>
+<li>Trajectory: PAGA + DPT + RNA velocity</li>
+<li>Integration: Harmony, BBKNN, scVI</li>
+<li>Doublet detection configured</li>
+<li>Stage0a 10X data validator</li>
+</ul></div>
+</div>
+<div class="c bb a3"><strong>Gap narrowed from 9:2 to 9:7.</strong> BiRAGAS has trajectory analysis ICM lacks. Needs pipeline wiring (2-3 weeks).</div>
+</div>
+</div>
+<div class="slide" id="s6">
+<div class="sc">
+<h1 class="mt a1">miRNA Analysis</h1>
+<p class="sub a1">ICM Score: 8/10 | BiRAGAS Score: 6/10</p>
+<div class="g2 a2">
+<div class="c cr"><h3>ICM</h3><ul>
+<li>DESeq2 miRNA DE analysis</li>
+<li>Context++ target prediction</li>
+<li>miRNA-mRNA Pearson/Spearman correlation</li>
+<li>3D PCA visualization</li>
+</ul></div>
+<div class="c cg"><h3>BiRAGAS</h3><ul>
+<li>miRTarBase target networks</li>
+<li>8-step ceRNA pipeline (811 lines)</li>
+<li>lncRNA-miRNA-mRNA regulatory triplets</li>
+<li>Cas13 miRNA knockdown (88.9B combos)</li>
+<li>Community detection + hub analysis</li>
+</ul></div>
+</div>
+<div class="c bb a3"><strong>BiRAGAS ceRNA networks surpass ICM's pairwise correlations.</strong> Cas13 miRNA perturbation is unique to BiRAGAS.</div>
+</div>
+</div>
+<div class="slide" id="s7">
+<div class="sc">
+<h1 class="mt a1">lncRNA Analysis</h1>
+<p class="sub a1">ICM Score: 0/10 | BiRAGAS Score: 9/10</p>
+<div class="c cg a2" style="text-align:center;font-size:1.2em"><strong>BiRAGAS EXCLUSIVE — ICM Has Nothing</strong></div>
+<div class="g3 a3">
+<div class="c"><h3>ceRNA Networks</h3><p>lncRNA as miRNA sponges. Triplet construction with Pearson correlation. ceRNA scoring formula.</p></div>
+<div class="c"><h3>Hub Analysis</h3><p>Betweenness centrality. Super-hub flagging. lncRNA hub ranking with subnetwork visualization.</p></div>
+<div class="c"><h3>Biomarkers</h3><p>20-type classification: Diagnostic, Prognostic, Predictive, Monitoring, Response, Pharmacodynamic.</p></div>
+</div>
+</div>
+</div>
+<div class="slide" id="s8">
+<div class="sc">
+<h1 class="mt a1">5-Base Methylation</h1>
+<p class="sub a1">ICM Score: 9/10 | BiRAGAS Score: 0/10</p>
+<div class="c cr a2" style="text-align:center;font-size:1.2em"><strong>ICM ADVANTAGE — BiRAGAS Gap</strong></div>
+<div class="g2 a3">
+<div class="c"><h3>ICM Capabilities</h3><ul>
+<li>5mC enzymatic detection (genome + methylome)</li>
+<li>DRAGEN methylation-aware alignment</li>
+<li>DSS beta-binomial DMR calling</li>
+<li>Variant-methylation joint analysis</li>
+<li>Cross-omic correlation</li>
+</ul></div>
+<div class="c" style="opacity:0.6"><h3>BiRAGAS Status</h3><ul>
+<li>No methylation code exists</li>
+<li>Druggability scorer recognizes epigenetic targets (0.70 weight)</li>
+<li>Gap: 4-6 weeks to implement DSS + import</li>
+</ul></div>
+</div>
+</div>
+</div>
+<div class="slide" id="s9">
+<div class="sc">
+<h1 class="mt a1">Exome & Variant Analysis</h1>
+<p class="sub a1">ICM Score: 8/10 | BiRAGAS Score: 5/10</p>
+<div class="g2 a2">
+<div class="c cr"><h3>ICM</h3><ul>
+<li>DRAGEN: FASTQ → VCF (germline + somatic)</li>
+<li>PrimateAI variant pathogenicity (DL)</li>
+<li>PromoterAI promoter regulation</li>
+<li>CNV calling + planned SV/STR</li>
+</ul></div>
+<div class="c cg"><h3>BiRAGAS</h3><ul>
+<li>GWAS/eQTL integration (not raw calling)</li>
+<li>5-method Mendelian Randomization</li>
+<li>SNP → Gene → Pathway → Disease causal chain</li>
+<li>Gene fusion detection (CIGAR scoring)</li>
+<li>Differential transcript usage (satuRn + DRIMSeq)</li>
+</ul></div>
+</div>
+<div class="c bb a3"><strong>ICM calls variants. BiRAGAS makes them CAUSAL.</strong></div>
+</div>
+</div>
+<div class="slide" id="s10">
+<div class="sc">
+<h1 class="mt a1">Causal Inference</h1>
+<p class="sub a1">ICM Score: 0/10 | BiRAGAS Score: 10/10</p>
+<div class="c cg a2" style="text-align:center;font-size:1.3em;padding:20px"><strong>BiRAGAS EXCLUSIVE — ICM Cannot Do This</strong></div>
+<div class="g3 a3">
+<div class="c"><h3>DAG Construction</h3><p>9-stream consensus from GWAS, MR, eQTL, CRISPR, SIGNOR, temporal, transcriptomic, pathway, deconvolution</p></div>
+<div class="c"><h3>Do-Calculus</h3><p>Pearl's formal counterfactual simulation: knockout, overexpression, pathway inhibition</p></div>
+<div class="c"><h3>Validation</h3><p>5 MR methods + 4 refutation tests + 4-stream multi-evidence validation. Every claim rigorously tested.</p></div>
+</div>
+</div>
+</div>
+<div class="slide" id="s11">
+<div class="sc">
+<h1 class="mt a1">CRISPR Integration</h1>
+<p class="sub a1">ICM Score: 0/10 | BiRAGAS Score: 10/10</p>
+<div class="g4 a2">
+<div class="c"><div class="num">88.9B</div><div class="nl">Combinations</div></div>
+<div class="c"><div class="num">421K</div><div class="nl">Guide Configs</div></div>
+<div class="c"><div class="num">17</div><div class="nl">ACE Streams</div></div>
+<div class="c"><div class="num">12</div><div class="nl">Synergy Models</div></div>
+</div>
+<div class="g3 a3">
+<div class="c"><h3>DNA + RNA</h3><p>7 nucleases: SpCas9, SaCas9, Cas12a, Cas13a/b/d, dCas13. 9 RNA types supported.</p></div>
+<div class="c"><h3>New Modules</h3><p>6-mode screening router, DepMap safety, cell line recommender (1,800+ models), amplicon validation bridge.</p></div>
+<div class="c"><h3>Mega-Scale</h3><p>Sparse resolvent O(1) per knockout. 22.2B pairs predicted in ~1 second.</p></div>
+</div>
+</div>
+</div>
+<div class="slide" id="s12">
+<div class="sc">
+<h1 class="mt a1">Drug Target Discovery</h1>
+<p class="sub a1">ICM Score: 0/10 | BiRAGAS Score: 10/10</p>
+<div class="g2 a2">
+<div class="c"><h3>7-Dimension Target Ranking</h3><ul>
+<li>Causal evidence (0.25)</li><li>Network centrality (0.20)</li>
+<li>Druggability — 12 protein families (0.15)</li>
+<li>Efficacy prediction (0.15)</li><li>Safety — 8 critical pathways (0.10)</li>
+<li>Resistance risk — 5 mechanisms (0.10)</li><li>Clinical translatability (0.05)</li>
+</ul></div>
+<div class="c"><h3>New Capabilities</h3><ul>
+<li>20-type biomarker classification</li>
+<li>Drug target enrichment (DSigDB)</li>
+<li>Disease enrichment (DisGeNET, OMIM, GWAS)</li>
+<li>FDA BQP dossier generation</li>
+<li>21 CFR Part 11 compliance</li>
+</ul></div>
+</div>
+</div>
+</div>
+<div class="slide" id="s13">
+<div class="sc">
+<h1 class="mt a1">Hallucination Mitigation</h1>
+<p class="sub a1">ICM Score: 0/10 | BiRAGAS Score: 10/10</p>
+<div class="c cg a2" style="text-align:center"><strong>Critical for AI Reliability — ICM Has No Hallucination Controls</strong></div>
+<div class="g2 a3">
+<div class="c"><h3>7 Detection Categories</h3><ol>
+<li>Causal language fabrication</li><li>Edge fabrication</li><li>Effect inflation</li>
+<li>Confounder blindness</li><li>Mechanism fabrication</li>
+<li>Statistical hallucination</li><li>Aggregation fallacy</li>
+</ol></div>
+<div class="c"><h3>Prevention Stack</h3><ul>
+<li>Bio-RAG: 8.6M biological vectors</li>
+<li>Confidence gate: 0.65 threshold</li>
+<li>3-layer epistemic progression</li>
+<li>CRISPR anti-hallucination shield</li>
+<li>Full audit trail</li>
+</ul></div>
+</div>
+</div>
+</div>
+<div class="slide" id="s14">
+<div class="sc">
+<h1 class="mt a1">Co-expression Networks</h1>
+<p class="sub a1">ICM Score: 0/10 | BiRAGAS Score: 9/10 — NEW</p>
+<div class="g2 a2">
+<div class="c"><h3>WGCNA (17-step)</h3><ul>
+<li>Soft-threshold power selection</li>
+<li>TOM construction + module detection</li>
+<li>Module-trait correlation heatmaps</li>
+<li>kME hub scores + biotype enrichment</li>
+</ul></div>
+<div class="c"><h3>ceRNA Networks (8-step)</h3><ul>
+<li>lncRNA-miRNA-mRNA triplets</li>
+<li>ceRNA scoring + NetworkX graphs</li>
+<li>Community detection</li>
+<li>Reactome enrichment per module</li>
+<li>Cross-biotype co-expression (5 pairs)</li>
+</ul></div>
+</div>
+<div class="c bb a3"><strong>Entirely new from Urine Transcriptome analysis. ICM has no co-expression tools.</strong></div>
+</div>
+</div>
+<div class="slide" id="s15">
+<div class="sc">
+<h1 class="mt a1">RNA Biotype Coverage</h1>
+<p class="sub a1">ICM: mRNA Only | BiRAGAS: 7 Biotypes</p>
+<div class="g4 a2">
+<div class="c bg"><div class="nl">Protein-coding<br>mRNA</div></div>
+<div class="c bg"><div class="nl">lncRNA</div></div>
+<div class="c bg"><div class="nl">Small RNA<br>(miRNA, snoRNA, snRNA)</div></div>
+<div class="c bg"><div class="nl">Pseudogene</div></div>
+</div>
+<div class="g3 a3">
+<div class="c bg"><div class="nl">Immune<br>(IG/TR genes)</div></div>
+<div class="c bg"><div class="nl">Mitochondrial<br>(Mt_rRNA, Mt_tRNA)</div></div>
+<div class="c" style="border:2px dashed rgba(255,255,255,0.3)"><div class="nl" style="color:rgba(255,255,255,0.5)">ICM: mRNA only</div></div>
+</div>
+</div>
+</div>
+<div class="slide" id="s16">
+<div class="sc">
+<h1 class="mt a1">Pathway & Disease Enrichment</h1>
+<p class="sub a1">ICM Score: 7/10 | BiRAGAS Score: 10/10</p>
+<div class="g3 a2">
+<div class="c"><h3>Pathway</h3><p>GSEA prerank (5 libraries): KEGG 2021, Reactome 2022, GO BP/MF/CC 2023. Hypergeometric Reactome enrichment with BH-FDR.</p></div>
+<div class="c"><h3>Disease</h3><p>DisGeNET, OMIM, GWAS Catalog via Enrichr integration. Maps genes to known disease associations.</p></div>
+<div class="c"><h3>Drug Targets</h3><p>DSigDB + Drug Perturbations from GEO. Identifies druggable targets from enrichment analysis.</p></div>
+</div>
+<div class="c bb a3"><strong>ICM has GO/KEGG + Correlation Engine. BiRAGAS now has 5 GSEA libraries + disease + drug enrichment.</strong></div>
+</div>
+</div>
+<div class="slide" id="s17">
+<div class="sc">
+<h1 class="mt a1">QC & Validation Rigor</h1>
+<p class="sub a1">ICM Score: 6/10 | BiRAGAS Score: 10/10</p>
+<div class="g3 a2">
+<div class="c"><h3>6+ Validation Layers</h3><p>FileInspector, EligibilityChecker, SelfCorrector, StressTest (17 scenarios), EvidenceInspector, CausalityTester</p></div>
+<div class="c"><h3>New QC Bridges</h3><p>Perturb-seq QC bridge for 10X data. Stage0a dataset validator. Confidence modifier → HALT/PROCEED gating.</p></div>
+<div class="c"><h3>Self-Correction</h3><p>DAG cycle removal, orphan cleanup, confidence repair after EVERY phase. Learning engine tracks patterns across runs.</p></div>
+</div>
+</div>
+</div>
+<div class="slide" id="s18">
+<div class="sc">
+<h1 class="mt a1">Multi-omics Integration</h1>
+<p class="sub a1">ICM Score: 7/10 | BiRAGAS Score: 10/10</p>
+<div class="g2 a2">
+<div class="c cr"><h3>ICM</h3><ul>
+<li>miRNA-mRNA correlation</li>
+<li>Variant-methylation joint analysis</li>
+<li>Cross-assay Pearson/Spearman</li>
+</ul></div>
+<div class="c cg"><h3>BiRAGAS</h3><ul>
+<li>9-stream causal DAG integration</li>
+<li>limma + DESeq2 dual DE</li>
+<li>Variant + fusion + splicing counts</li>
+<li>Differential transcript usage (DTU)</li>
+<li>ceRNA regulatory networks</li>
+<li>7 RNA biotype classification</li>
+</ul></div>
+</div>
+</div>
+</div>
+<div class="slide" id="s19">
+<div class="sc">
+<h1 class="mt a1">Platform & Autonomy</h1>
+
+<div class="g2 a2">
+<div class="c cr"><h3>ICM</h3><ul>
+<li>Cloud-only (AWS, 7 regions)</li>
+<li>Interactive web GUI</li>
+<li>Manual, step-by-step workflows</li>
+<li>Locked to Illumina sequencers</li>
+<li>iCredits pricing (opaque)</li>
+</ul></div>
+<div class="c cg"><h3>BiRAGAS</h3><ul>
+<li>On-premise + Cloud + CLI + MCP + API</li>
+<li>57-step fully autonomous pipeline</li>
+<li>39-second disease-to-drug-targets</li>
+<li>Sequencer-agnostic (any FASTQ)</li>
+<li>Licensing / service contracts</li>
+</ul></div>
+</div>
+<div class="c bb a3"><strong>ICM requires manual interaction. BiRAGAS runs autonomously.</strong></div>
+</div>
+</div>
+<div class="slide" id="s20">
+<div class="sc">
+<h1 class="mt a1">Where ICM Still Leads</h1>
+<p class="sub a1">Honest Assessment of ICM Strengths</p>
+<div class="g2 a2">
+<div class="c cr"><h3>Methylation (9 vs 0)</h3><p>5-base 5mC detection with DSS DMR calling. BiRAGAS's only critical remaining gap. Addressable in 4-6 weeks.</p></div>
+<div class="c cr"><h3>Interactive GUI (9 vs 3)</h3><p>Browser-based interactive UMAP, volcano plots, heatmaps. BiRAGAS has CLI + PPTX only. Addressable in 6-8 weeks.</p></div>
+</div>
+<div class="c a3" style="text-align:center;border:1px solid rgba(255,255,255,0.2)"><strong>Only 2 of 22 domains remain as ICM advantages requiring development.</strong></div>
+</div>
+</div>
+<div class="slide" id="s21">
+<div class="sc">
+<h1 class="mt a1">Impact of New Capabilities</h1>
+<p class="sub a1">Before vs After Integration</p>
+<div class="g2 a2">
+<div class="c" style="opacity:0.6"><h3>v1 (Before)</h3><ul>
+<li>BiRAGAS wins: 7/20</li><li>ICM wins: 5/20</li>
+<li>Critical gaps: 4</li><li>BiRAGAS avg: 5.1</li>
+</ul></div>
+<div class="c cg"><h3>v2 (Updated)</h3><ul>
+<li>BiRAGAS wins: <strong>15/22</strong></li><li>ICM wins: <strong>4/22</strong></li>
+<li>Critical gaps: <strong>2</strong></li><li>BiRAGAS avg: <strong>7.5</strong></li>
+</ul></div>
+</div>
+<div class="c bb a3"><strong>+22 new capabilities. +8 domain wins. -2 critical gaps. +2.4 avg score increase.</strong></div>
+</div>
+</div>
+<div class="slide" id="s22">
+<div class="sc">
+<h1 class="mt a1">Strategic Positioning</h1>
+<p class="sub a1">Complementary, Not Competitive</p>
+<div class="c bb a2" style="text-align:center;font-size:1.1em;padding:20px">
+<p>ICM is a <strong>data generation and visualization</strong> platform.</p>
+<p>BiRAGAS is a <strong>causal inference and drug discovery</strong> platform.</p>
+<p style="margin-top:20px;color:#64b5f6">They serve different stages of the discovery pipeline.</p>
+</div>
+<div class="g3 a3">
+<div class="c"><h3>Integration Play</h3><p>Import ICM/DRAGEN outputs into BiRAGAS causality engine.</p></div>
+<div class="c"><h3>Pharma GTM</h3><p>ICM users hit the 'correlation wall.' BiRAGAS answers their next question.</p></div>
+<div class="c"><h3>Publication</h3><p>Publish ICM data → BiRAGAS causality → validated drug targets paper.</p></div>
+</div>
+</div>
+</div>
+<div class="slide" id="s23">
+<div class="sc">
+<h1 class="mt a1">Gap Closure Roadmap</h1>
+<p class="sub a1">12-16 Weeks to Full Parity + Superiority</p>
+<div class="g2 a2">
+<div class="c cr"><h3>P1 — Weeks 1-3</h3><ul>
+<li>Wire scRNA-seq pipeline (Scanpy into T_04b)</li>
+<li>Add standalone miRNA DE wrapper</li>
+</ul></div>
+<div class="c" style="border-left:3px solid #f39c12"><h3>P2 — Weeks 4-10</h3><ul>
+<li>DSS DMR calling + 5-base data import</li>
+<li>Plotly/Dash interactive dashboard</li>
+</ul></div>
+</div>
+<div class="c cg a3" style="text-align:center;font-size:1.1em">
+<p><strong>After roadmap completion: BiRAGAS wins 20/22 domains.</strong></p>
+<p>Only GUI polish and sequencer lock-in remain as ICM advantages.</p>
+</div>
+</div>
+</div>
+<div class="slide" id="s24">
+<div class="sc">
+<h1 class="mt a1">Conclusion</h1>
+
+<div class="c a2" style="text-align:center;padding:30px;font-size:1.2em;border:1px solid rgba(100,181,246,0.3)">
+<p style="color:#64b5f6;font-size:1.3em"><strong>"ICM processes your multiomics data.</strong></p>
+<p style="color:#66bb6a;font-size:1.3em"><strong>BiRAGAS turns it into validated drug targets,</strong></p>
+<p style="color:#ce93d8;font-size:1.3em"><strong>causal mechanisms, and FDA-ready evidence —</strong></p>
+<p style="color:#ffb74d;font-size:1.3em"><strong>with regulatory networks ICM cannot even detect."</strong></p>
+</div>
+<div class="g3 a3">
+<div class="c" style="text-align:center"><div class="num" style="color:#66bb6a">15</div><div class="nl">BiRAGAS Wins</div></div>
+<div class="c" style="text-align:center"><div class="num" style="color:#ef5350">4</div><div class="nl">ICM Wins</div></div>
+<div class="c" style="text-align:center"><div class="num" style="color:#64b5f6">75+</div><div class="nl">Patentable<br>Innovations</div></div>
+</div>
+</div>
+</div>
+<script>
+let c=0,t=25,audio=null,autoAudio=true;
+const dots=document.getElementById('dots'),cn=document.getElementById('cn');
+for(let i=0;i<t;i++){let d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>goTo(i);dots.appendChild(d)}
+function goTo(n){if(n<0||n>=t||n===c)return;
+document.querySelectorAll('.slide').forEach((s,i)=>{s.classList.remove('active','prev');if(i===c)s.classList.add('prev')});
+c=n;document.querySelectorAll('.slide')[c].classList.add('active');
+cn.textContent=c+1;document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===c));
+if(autoAudio)playAudio(c)}
+function playAudio(n){if(audio){audio.pause();audio.currentTime=0}
+audio=new Audio('audio/slide_'+(n+1)+'.mp3');audio.play().catch(()=>{})}
+document.getElementById('prev').onclick=()=>goTo(c-1);
+document.getElementById('next').onclick=()=>goTo(c+1);
+document.getElementById('audioBtn').onclick=()=>{autoAudio=!autoAudio;
+document.getElementById('audioBtn').style.opacity=autoAudio?1:0.4;
+if(!autoAudio&&audio){audio.pause()}else if(autoAudio)playAudio(c)};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')goTo(c+1);if(e.key==='ArrowLeft')goTo(c-1)});
+</script></body></html>
